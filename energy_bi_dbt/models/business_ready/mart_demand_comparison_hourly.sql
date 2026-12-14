@@ -1,0 +1,25 @@
+SELECT
+    PERIOD,
+    RESPONDENT,
+
+    MAX(
+        CASE WHEN TYPE = 'D'
+        THEN VALUE_MWH END
+    ) AS ACTUAL_DEMAND_MWH,
+
+    MAX(
+        CASE WHEN TYPE = 'DF'
+        THEN VALUE_MWH END
+    ) AS FORECAST_DEMAND_MWH,
+
+    ABS(
+        MAX(CASE WHEN TYPE = 'D' THEN VALUE_MWH END)
+        -
+        MAX(CASE WHEN TYPE = 'DF' THEN VALUE_MWH END)
+    ) AS DEMAND_DIFFERENCE_MWH
+
+FROM {{ ref('stg_region') }}
+
+GROUP BY
+    PERIOD,
+    RESPONDENT

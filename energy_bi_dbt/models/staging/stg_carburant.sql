@@ -1,0 +1,10 @@
+
+SELECT
+    TO_TIMESTAMP_NTZ(PERIOD) AS PERIOD,
+    RESPONDENT,
+    RESPONDENT_NAME,
+    FUELTYPE,
+    TYPE_NAME,
+    TRY_TO_DOUBLE(VALUE) AS VALUE_MWH,
+    VALUE_UNITS
+FROM {{ source('energy_raw', 'carburant') }}

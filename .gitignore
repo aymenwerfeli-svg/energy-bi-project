@@ -1,0 +1,42 @@
+# Secrets and environment files
+.env
+.env.*
+!.env.example
+airflow/.env
+
+# Python environments and cache
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Generated logs and temporary files
+logs/
+airflow/logs/
+energy_bi_dbt/logs/
+energy_bi_dbt/target/
+energy_bi_dbt/dbt_packages/
+energy_bi_dbt/.user.yml
+
+# Local editor settings
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Airflow generated configuration and local state
+airflow/config/airflow.cfg
+airflow/.env
+airflow/logs/
+airflow/plugins/__pycache__/
+
+# dbt generated state
+energy_bi_dbt/.user.yml
+energy_bi_dbt/logs/
+energy_bi_dbt/target/
+energy_bi_dbt/dbt_packages/
+
+# Power BI backup
+powerbi/recovered_backup.pbix

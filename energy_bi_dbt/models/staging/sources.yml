@@ -1,0 +1,25 @@
+
+version: 2
+
+sources:
+  - name: energy_raw
+    database: ENERGY_BI_DB
+    schema: RAW
+    tables:
+      - name: region
+        columns:
+          - name: PERIOD
+            data_tests:
+              - not_null
+          - name: RESPONDENT
+            data_tests:
+              - not_null
+
+      - name: carburant
+        columns:
+          - name: PERIOD
+            data_tests:
+              - not_null
+          - name: FUELTYPE
+            data_tests:
+              - not_null

@@ -1,0 +1,27 @@
+
+name: 'energy_bi_dbt'
+version: '1.0.0'
+config-version: 2
+
+profile: 'energy_bi_dbt'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  energy_bi_dbt:
+    staging:
+      +schema: CLEANED
+      +materialized: view
+
+    business_ready:
+      +schema: BUSINESS_READY
+      +materialized: table

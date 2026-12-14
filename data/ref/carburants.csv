@@ -1,0 +1,9 @@
+code_carburant,nom_carburant,est_renouvelable,categorie
+COL,Charbon,0,Fossile
+NG,Gaz naturel,0,Fossile
+OIL,Pétrole,0,Fossile
+NUC,Nucléaire,0,Bas carbone
+OTH,Autre,0,Autre
+SUN,Solaire,1,Renouvelable
+WAT,Hydraulique,1,Renouvelable
+WND,Éolien,1,Renouvelable
